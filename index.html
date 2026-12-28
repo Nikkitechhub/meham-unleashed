@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="MAYHEM UNLEASHED — Extreme Monster Truck Racing">
+  <title>MAYHEM UNLEASHED | Monster Truck Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- BACKGROUND -->
+    <div class="background-effects">
+      <div class="bg-grid"></div>
+      <div class="bg-glow bg-glow-one"></div>
+      <div class="bg-glow bg-glow-two"></div>
+      <div class="scanlines"></div>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-copy">
+          <span class="brand-name">MAYHEM</span>
+          <span class="brand-subtitle">UNLEASHED</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <span class="online-indicator"></span>
+        <span>OFFROAD RACING DIVISION</span>
+      </div>
+
+      <div class="player-wallet">
+        <div class="wallet-item">
+          <span class="wallet-icon">◆</span>
+          <span id="menuCoins">0</span>
+        </div>
+        <div class="wallet-item premium-wallet">
+          <span class="wallet-icon">✦</span>
+          <span id="menuGems">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="home" class="screen active">
+      <section class="hero-layout">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            EXTREME MOTORSPORT EXPERIENCE
+          </div>
+
+          <h1 class="hero-title">
+            MAYHEM
+            <span>UNLEASHED</span>
+          </h1>
+
+          <p class="hero-description">
+            Build your machine. Conquer brutal terrain.
+            Become the king of off-road racing.
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong id="homeBest">0m</strong>
+              <span>BEST DISTANCE</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="homeRaces">0</strong>
+              <span>RACES PLAYED</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="homeMissions">0/12</strong>
+              <span>MISSIONS</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" id="playBtn">
+              <span>ENTER THE ARENA</span>
+              <span class="button-arrow">➜</span>
+            </button>
+
+            <button class="btn btn-secondary btn-large" id="garageBtn">
+              <span>MY GARAGE</span>
+            </button>
+          </div>
+
+          <div class="hero-footer">
+            <span>VERSION 3.0</span>
+            <span class="footer-divider"></span>
+            <span>BUILT FOR THE EXTREME</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-image-glow"></div>
+          <canvas id="showcaseCanvas" width="900" height="600"></canvas>
+          <div class="hero-visual-label">
+            <span>01 / 08</span>
+            <strong>UNSTOPPABLE POWER</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-bottom">
+        <div class="feature-tile">
+          <span class="feature-icon">⚡</span>
+          <div>
+            <strong>EXTREME SPEED</strong>
+            <span>Push your limits</span>
+          </div>
+        </div>
+        <div class="feature-tile">
+          <span class="feature-icon">⛰</span>
+          <div>
+            <strong>WILD TERRAIN</strong>
+            <span>Six unique worlds</span>
+          </div>
+        </div>
+        <div class="feature-tile">
+          <span class="feature-icon">⚙</span>
+          <div>
+            <strong>FULL CUSTOMIZATION</strong>
+            <span>Build your monster</span>
+          </div>
+        </div>
+        <button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button>
+      </section>
+    </main>
+
+    <!-- WORLD SELECT -->
+    <section id="worlds" class="screen">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">CHOOSE YOUR BATTLEFIELD</div>
+          <h2>SELECT <span>WORLD</span></h2>
+          <p>Every world has its own terrain, hazards and challenges.</p>
+        </div>
+        <button class="btn btn-ghost" id="worldBackBtn">← BACK</button>
+      </div>
+
+      <div class="world-grid">
+        <button class="world-card selected" data-world="forest">
+          <div class="world-art world-forest">
+            <span class="world-number">01</span>
+            <span class="world-weather">🌤 CLEAR</span>
+          </div>
+          <div class="world-info">
+            <div>
+              <h3>WILD FOREST</h3>
+              <p>Rolling hills and muddy tracks</p>
+            </div>
+            <span class="world-status" id="forestStatus">AVAILABLE</span>
+          </div>
+        </button>
+
+        <button class="world-card" data-world="desert">
+          <div class="world-art world-desert">
+            <span class="world-number">02</span>
+            <span class="world-weather">☀️ HOT</span>
+          </div>
+          <div class="world-info">
+            <div>
+              <h3>SCORCHING DESERT</h3>
+              <p>Sand dunes and rocky drops</p>
+            </div>
+            <span class="world-status" id="desertStatus">LOCKED</span>
+          </div>
+        </button>
+
+        <button class="world-card" data-world="snow">
+          <div class="world-art world-snow">
+            <span class="world-number">03</span>
+            <span class="world-weather">❄️ SNOW</span>
+          </div>
+          <div class="world-info">
+            <div>
+              <h3>FROZEN PEAKS</h3>
+              <p>Slippery ice and frozen cliffs</p>
+            </div>
+            <span class="world-status" id="snowStatus">LOCKED</span>
+          </div>
+        </button>
+
+        <button class="world-card" data-world="volcano">
+          <div class="world-art world-volcano">
+            <span class="world-number">04</span>
+            <span class="world-weather">🌋 EXTREME</span>
+          </div>
+          <div class="world-info">
+            <div>
+              <h3>VOLCANO RUN</h3>
+              <p>Heat, ash and dangerous slopes</p>
+            </div>
+            <span class="world-status" id="volcanoStatus">LOCKED</span>
+          </div>
+        </button>
+
+        <button class="world-card" data-world="canyon">
+          <div class="world-art world-canyon">
+            <span class="world-number">05</span>
+            <span class="world-weather">🌪 WINDY</span>
+          </div>
+          <div class="world-info">
+            <div>
+              <h3>DEATH CANYON</h3>
+              <p>Deep ravines and narrow paths</p>
+            </div>
+            <span class="world-status" id="canyonStatus">LOCKED</span>
+          </div>
+        </button>
+
+        <button class="world-card" data-world="neon">
+          <div class="world-art world-neon">
+            <span class="world-number">06</span>
+            <span class="world-weather">🌙 NIGHT</span>
+          </div>
+          <div class="world-info">
+            <div>
+              <h3>NEON CITY</h3>
+              <p>Urban stunt tracks after dark</p>
+            </div>
+            <span class="world-status" id="neonStatus">LOCKED</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="world-bottom">
+        <span id="selectedWorldName">WILD FOREST SELECTED</span>
+        <button class="btn btn-primary" id="worldStartBtn">
+          START RACE <span>➜</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GARAGE -->
+    <section id="garage" class="screen">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL MOTORSPORT WORKSHOP</div>
+          <h2>THE <span>GARAGE</span></h2>
+          <p>Choose, customize and upgrade your machine.</p>
+        </div>
+        <button class="btn btn-ghost" id="garageBackBtn">← BACK</button>
+      </div>
+
+      <div class="garage-layout">
+        <div class="garage-showcase panel">
+          <div class="garage-topline">
+            <span>VEHICLE SHOWROOM</span>
+            <span class="garage-live"><i></i> READY</span>
+          </div>
+
+          <canvas id="garageCanvas" width="900" height="520"></canvas>
+
+          <div class="vehicle-selector">
+            <button class="round-arrow" id="prevCar" aria-label="Previous truck">‹</button>
+            <div class="vehicle-name">
+              <span id="vehicleClass">CLASS A · STARTER</span>
+              <h3 id="vehicleName">IRON BEAST</h3>
+              <p id="vehicleDescription">A reliable machine for new racers.</p>
+            </div>
+            <button class="round-arrow" id="nextCar" aria-label="Next truck">›</button>
+          </div>
+
+          <div class="vehicle-stats">
+            <div class="stat-row">
+              <span>TOP SPEED</span>
+              <div class="stat-track"><i id="carSpeedStat"></i></div>
+              <b id="carSpeedValue">50</b>
+            </div>
+            <div class="stat-row">
+              <span>ACCELERATION</span>
+              <div class="stat-track"><i id="carAccelStat"></i></div>
+              <b id="carAccelValue">50</b>
+            </div>
+            <div class="stat-row">
+              <span>HANDLING</span>
+              <div class="stat-track"><i id="carHandlingStat"></i></div>
+              <b id="carHandlingValue">50</b>
+            </div>
+            <div class="stat-row">
+              <span>ARMOR</span>
+              <div class="stat-track"><i id="carArmorStat"></i></div>
+              <b id="carArmorValue">50</b>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="selectCarBtn">
+            SELECT VEHICLE
+          </button>
+        </div>
+
+        <div class="garage-upgrades panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">PERFORMANCE LAB</span>
+              <h3>UPGRADES</h3>
+            </div>
+            <span class="upgrade-token">◆ <b id="garageCoins">0</b></span>
+          </div>
+
+          <div class="upgrade-item">
+            <div class="upgrade-icon">⚡</div>
+            <div class="upgrade-copy">
+              <strong>ENGINE</strong>
+              <span>Improve acceleration and speed</span>
+              <div class="upgrade-level" id="engineLevel">LEVEL 1 / 5</div>
+            </div>
+            <button class="upgrade-button" id="engineUpgradeBtn">UPGRADE</button>
+          </div>
+
+          <div class="upgrade-item">
+            <div class="upgrade-icon">〰</div>
+            <div class="upgrade-copy">
+              <strong>SUSPENSION</strong>
+              <span>Better control over rough terrain</span>
+              <div class="upgrade-level" id="suspensionLevel">LEVEL 1 / 5</div>
+            </div>
+            <button class="upgrade-button" id="suspensionUpgradeBtn">UPGRADE</button>
+          </div>
+
+          <div class="upgrade-item">
+            <div class="upgrade-icon">◉</div>
+            <div class="upgrade-copy">
+              <strong>OFFROAD TIRES</strong>
+              <span>Improve grip and traction</span>
+              <div class="upgrade-level" id="tiresLevel">LEVEL 1 / 5</div>
+            </div>
+            <button class="upgrade-button" id="tiresUpgradeBtn">UPGRADE</button>
+          </div>
+
+          <div class="upgrade-item">
+            <div class="upgrade-icon">⬡</div>
+            <div class="upgrade-copy">
+              <strong>ARMOR</strong>
+              <span>Reduce damage from impacts</span>
+              <div class="upgrade-level" id="armorLevel">LEVEL 1 / 5</div>
+            </div>
+            <button class="upgrade-button" id="armorUpgradeBtn">UPGRADE</button>
+          </div>
+
+          <div class="garage-repair">
+            <div>
+              <strong>WORKSHOP SERVICE</strong>
+              <span>Restore your truck condition</span>
+            </div>
+            <button class="btn btn-secondary" id="repairBtn">REPAIR · 100 ◆</button>
+          </div>
+
+          <div class="garage-paint">
+            <strong>PAINT FINISH</strong>
+            <div class="paint-options">
+              <button class="paint-swatch paint-orange active" data-paint="orange" aria-label="Orange paint"></button>
+              <button class="paint-swatch paint-red" data-paint="red" aria-label="Red paint"></button>
+              <button class="paint-swatch paint-blue" data-paint="blue" aria-label="Blue paint"></button>
+              <button class="paint-swatch paint-green" data-paint="green" aria-label="Green paint"></button>
+              <button class="paint-swatch paint-purple" data-paint="purple" aria-label="Purple paint"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RACE SCREEN -->
+    <section id="gameScreen" class="screen race-screen">
+      <div class="race-hud">
+        <div class="hud-top">
+          <div class="hud-brand">
+            <span class="hud-brand-mark">M</span>
+            <div>
+              <strong>MAYHEM</strong>
+              <small id="raceWorldName">WILD FOREST</small>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="hud-metric">
+              <small>SPEED</small>
+              <strong><span id="speedValue">0</span><small> KM/H</small></strong>
+            </div>
+            <div class="hud-metric">
+              <small>DISTANCE</small>
+              <strong id="distanceValue">0m</strong>
+            </div>
+            <div class="hud-metric">
+              <small>COINS</small>
+              <strong id="coinValue">0</strong>
+            </div>
+          </div>
+
+          <button class="pause-button" id="pauseBtn" aria-label="Pause race">Ⅱ</button>
+        </div>
+
+        <div class="hud-bars">
+          <div class="hud-bar-group">
+            <span>FUEL</span>
+            <div class="hud-bar"><i id="fuelBar"></i></div>
+          </div>
+          <div class="hud-bar-group nitro-group">
+            <span>NITRO</span>
+            <div class="hud-bar"><i id="nitroBar"></i></div>
+          </div>
+          <div class="hud-bar-group damage-group">
+            <span>CONDITION</span>
+            <div class="hud-bar"><i id="damageBar"></i></div>
+          </div>
+        </div>
+
+        <div class="race-objective">
+          <span class="objective-icon">◆</span>
+          <div>
+            <small>CURRENT OBJECTIVE</small>
+            <strong id="objectiveText">Travel 500 meters</strong>
+          </div>
+          <span id="objectiveProgress">0 / 500m</span>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="race-notification" id="raceNotification"></div>
+      <div class="combo-display" id="comboDisplay">
+        <span id="comboValue">x1</span>
+        <small>COMBO</small>
+      </div>
+      <div class="damage-overlay" id="damageOverlay"></div>
+
+      <div class="race-controls">
+        <div class="control-left">
+          <button class="control-button brake-control" id="brakeBtn">
+            <span>◀</span>
+            <small>BRAKE</small>
+          </button>
+        </div>
+        <div class="control-right">
+          <button class="control-button utility-control" id="jumpBtn">
+            <span>↟</span>
+            <small>JUMP</small>
+          </button>
+          <button class="control-button nitro-control" id="nitroBtn">
+            <span>⚡</span>
+            <small>NITRO</small>
+          </button>
+          <button class="control-button gas-control" id="gasBtn">
+            <span>▶</span>
+            <small>GAS</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE SCREEN -->
+    <section id="pauseScreen" class="screen overlay-screen">
+      <div class="overlay-panel">
+        <div class="eyebrow">RACE TEMPORARILY STOPPED</div>
+        <h2>RACE <span>PAUSED</span></h2>
+        <p>Your machine is waiting. Ready to continue?</p>
+        <button class="btn btn-primary btn-full" id="resumeBtn">RESUME RACE</button>
+        <button class="btn btn-secondary btn-full" id="restartBtn">RESTART RACE</button>
+        <button class="btn btn-ghost btn-full" id="exitBtn">EXIT TO MENU</button>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="gameOverScreen" class="screen overlay-screen">
+      <div class="overlay-panel result-panel">
+        <div class="eyebrow">RACE REPORT GENERATED</div>
+        <h2 id="resultTitle">RACE <span>COMPLETE</span></h2>
+
+        <div class="result-distance">
+          <strong id="finalDistance">0m</strong>
+          <span>DISTANCE COVERED</span>
+        </div>
+
+        <div class="result-grid">
+          <div>
+            <strong id="finalCoins">0</strong>
+            <span>COINS EARNED</span>
+          </div>
+          <div>
+            <strong id="finalScore">0</strong>
+            <span>TOTAL SCORE</span>
+          </div>
+          <div>
+            <strong id="finalStunts">0</strong>
+            <span>STUNTS</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="retryBtn">RACE AGAIN</button>
+        <button class="btn btn-secondary btn-full" id="resultHomeBtn">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsScreen" class="screen overlay-screen">
+      <div class="overlay-panel settings-panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div>
+            <h2>GAME <span>SETTINGS</span></h2>
+          </div>
+          <button class="btn btn-ghost" id="settingsBackBtn">✕ CLOSE</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>SOUND EFFECTS</strong>
+            <span>Engine, jumps and collision sounds</span>
+          </div>
+          <input type="checkbox" id="soundToggle" checked>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>BACKGROUND MUSIC</strong>
+            <span>Music during gameplay</span>
+          </div>
+          <input type="checkbox" id="musicToggle">
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>SCREEN SHAKE</strong>
+            <span>Impact and landing feedback</span>
+          </div>
+          <input type="checkbox" id="shakeToggle" checked>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>GRAPHICS QUALITY</strong>
+            <span>Visual effects quality</span>
+          </div>
+          <select id="qualitySelect">
+            <option value="high">HIGH</option>
+            <option value="medium">MEDIUM</option>
+            <option value="low">LOW</option>
+          </select>
+        </div>
+
+        <div class="setting-row volume-row">
+          <div>
+            <strong>MASTER VOLUME</strong>
+            <span>Adjust game audio level</span>
+          </div>
+          <input type="range" id="volumeSlider" min="0" max="100" value="65">
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>MAYHEM UNLEASHED</span>
+      <span>EXTREME OFFROAD RACING</span>
+      <span>© 2026</span>
+    </footer>
+
+  </div>
+</body>
+</html>
